@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Details | BR Collection</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="product.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <div class="logo">
+            <a href="index.html">BR Collection</a>
+        </div>
+
+        <nav class="navbar">
+            <a href="index.html">Home</a>
+            <a href="index.html#clothes">Clothing</a>
+            <a href="index.html#jewellery">Jewellery</a>
+        </nav>
+
+        <div class="header-icons">
+            <a href="login.html">Login</a>
+            <a href="checkout.html">My Cart</a>
+        </div>
+
+    </header>
+
+
+    <!-- PRODUCT DETAILS -->
+    <main class="product-details-container">
+
+        <a href="index.html" class="back-link">
+            ← Continue Shopping
+        </a>
+
+        <section class="product-details">
+
+            <!-- PRODUCT IMAGE -->
+            <div class="product-image-section">
+
+                <img
+                    id="detailImage"
+                    src=""
+                    alt="Product Image"
+                >
+
+            </div>
+
+
+            <!-- PRODUCT INFORMATION -->
+            <div class="product-information">
+
+                <p class="product-brand">
+                    BR COLLECTION
+                </p>
+
+                <h1 id="detailName">
+                    Product Name
+                </h1>
+
+                <h2 id="detailPrice">
+                    ₹0
+                </h2>
+
+                <p id="detailDescription" class="product-description">
+                    Product description will appear here.
+                </p>
+
+
+                <!-- SIZE -->
+                <div class="detail-option" id="sizeSection">
+
+                    <label for="detailSize">
+                        Select Size
+                    </label>
+
+                    <select id="detailSize">
+                        <option value="">Choose Size</option>
+                    </select>
+
+                </div>
+
+
+                <!-- COLOUR -->
+                <div class="detail-option" id="colorSection">
+
+                    <label for="detailColor">
+                        Select Colour
+                    </label>
+
+                    <select id="detailColor">
+                        <option value="">Choose Colour</option>
+                    </select>
+
+                </div>
+
+
+                <!-- MATERIAL -->
+                <div class="detail-extra">
+
+                    <p>
+                        <strong>Material:</strong>
+                        <span id="detailMaterial">Not specified</span>
+                    </p>
+
+                    <p>
+                        <strong>Fit / Style:</strong>
+                        <span id="detailFit">Not specified</span>
+                    </p>
+
+                    <p>
+                        <strong>Care Instructions:</strong>
+                        <span id="detailCare">Not specified</span>
+                    </p>
+
+                </div>
+
+
+                <!-- QUANTITY -->
+                <div class="detail-option">
+
+                    <label for="detailQuantity">
+                        Quantity
+                    </label>
+
+                    <input
+                        type="number"
+                        id="detailQuantity"
+                        value="1"
+                        min="1"
+                        max="10"
+                    >
+
+                </div>
+
+
+                <!-- STOCK -->
+                <p id="stockMessage" class="stock-message"></p>
+
+
+                <!-- ADD TO CART -->
+                <button
+                    type="button"
+                    id="detailAddToCart"
+                    class="detail-cart-button"
+                >
+                    ADD TO CART
+                </button>
+
+                <p id="detailMessage" class="detail-message"></p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <h2>BR Collection</h2>
+
+        <p>
+            Elegance in Every Detail.
+        </p>
+
+        <p>
+            © 2026 BR Collection. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="product.js"></script>
+
+</body>
+
+</html>

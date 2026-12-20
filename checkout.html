@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | BR Collection</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        body {
+            background: #f8f4ec;
+        }
+
+        .checkout-header {
+            text-align: center;
+            padding: 35px 15px;
+        }
+
+        .checkout-header h1 {
+            font-family: 'Playfair Display', serif;
+            color: #493629;
+            font-size: 36px;
+        }
+
+        .checkout-header p {
+            color: #8a7866;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .checkout-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .checkout-box {
+            background: #fffdf8;
+            padding: 28px;
+            border: 1px solid #e7dccb;
+            margin-bottom: 22px;
+        }
+
+        .checkout-box h2 {
+            font-family: 'Playfair Display', serif;
+            color: #493629;
+            font-size: 24px;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: #493629;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ded3c4;
+            background: white;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #b08a50;
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 0;
+            border-bottom: 1px solid #eee5d8;
+        }
+
+        .order-item img {
+            width: 65px;
+            height: 75px;
+            object-fit: cover;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-details h4 {
+            font-family: 'Playfair Display', serif;
+            color: #493629;
+            font-size: 15px;
+        }
+
+        .item-details p {
+            font-size: 12px;
+            color: #8a7866;
+            margin-top: 5px;
+        }
+
+        .item-price {
+            font-size: 14px;
+            font-weight: 700;
+            color: #493629;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            font-size: 14px;
+            color: #6c5a49;
+        }
+
+        .total-row {
+            border-top: 1px solid #ded3c4;
+            margin-top: 10px;
+            padding-top: 18px;
+            font-weight: 700;
+            font-size: 18px;
+            color: #493629;
+        }
+
+        /* PAYMENT */
+
+        .payment-option {
+            border: 1px solid #b08a50;
+            padding: 17px;
+            background: #faf6ee;
+            margin-bottom: 15px;
+        }
+
+        .payment-option h3 {
+            color: #493629;
+            font-size: 15px;
+        }
+
+        .payment-option p {
+            font-size: 12px;
+            color: #827365;
+            margin-top: 7px;
+        }
+
+        .qr-container {
+            text-align: center;
+            padding: 20px 10px;
+            border: 1px dashed #b08a50;
+            margin-top: 18px;
+            background: white;
+        }
+
+        .qr-container img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            display: none;
+            margin: 0 auto 12px;
+        }
+
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            margin: auto;
+            background: #f8f4ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: #8a7866;
+            font-size: 13px;
+        }
+
+        .qr-container p {
+            font-size: 12px;
+            color: #827365;
+            margin-top: 10px;
+        }
+
+        .payment-reference {
+            margin-top: 20px;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            padding: 16px;
+            background: #493629;
+            color: white;
+            border: none;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .place-order-btn:hover {
+            background: #b08a50;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 30px 10px;
+            color: #8a7866;
+        }
+
+        .empty-cart a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #b08a50;
+            font-weight: 700;
+        }
+
+        .checkout-footer {
+            text-align: center;
+            padding: 35px 15px;
+            color: #827365;
+            font-size: 12px;
+        }
+
+        #checkout-message {
+            margin-top: 15px;
+            font-size: 13px;
+            text-align: center;
+            color: #493629;
+        }
+
+        @media(max-width: 750px) {
+
+            .checkout-container {
+                grid-template-columns: 1fr;
+                padding: 12px;
+            }
+
+            .checkout-box {
+                padding: 20px;
+            }
+
+            .checkout-header h1 {
+                font-size: 30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <div class="announcement">
+        BR COLLECTION | SECURE CHECKOUT
+    </div>
+
+    <header class="checkout-header">
+
+        <h1>Complete Your Order</h1>
+
+        <p>Thank you for shopping with BR Collection</p>
+
+    </header>
+
+
+    <main class="checkout-container">
+
+        <!-- LEFT SECTION -->
+
+        <div>
+
+            <!-- CUSTOMER DETAILS -->
+
+            <section class="checkout-box">
+
+                <h2>Customer Details</h2>
+
+                <form id="checkout-form">
+
+                    <div class="form-group">
+
+                        <label for="customer-name">
+                            Full Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customer-name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="customer-email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="customer-email"
+                            placeholder="Enter your email"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="customer-phone">
+                            Mobile Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="customer-phone"
+                            placeholder="10 digit mobile number"
+                            pattern="[6-9][0-9]{9}"
+                            maxlength="10"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="customer-address">
+                            Complete Delivery Address
+                        </label>
+
+                        <textarea
+                            id="customer-address"
+                            placeholder="House number, street, area..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="customer-city">
+                            City
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customer-city"
+                            placeholder="Enter city"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="customer-pincode">
+                            PIN Code
+                        </label>
+
+                        <input
+                            type="text"
+                            id="customer-pincode"
+                            placeholder="6 digit PIN code"
+                            pattern="[0-9]{6}"
+                            maxlength="6"
+                            required
+                        >
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- PAYMENT SECTION -->
+
+            <section class="checkout-box">
+
+                <h2>Payment Method</h2>
+
+                <div class="payment-option">
+
+                    <h3>UPI QR Payment</h3>
+
+                    <p>
+                        Scan the QR code using Google Pay,
+                        PhonePe or Paytm.
+                    </p>
+
+                    <div class="qr-container">
+
+                        <img
+                            id="upi-qr-image"
+                            src=""
+                            alt="BR Collection UPI QR Code"
+                        >
+
+                        <div
+                            class="qr-placeholder"
+                            id="qr-placeholder"
+                        >
+                            UPI QR will appear here after
+                            admin payment settings are connected.
+                        </div>
+
+                        <p>
+                            BR Collection Payment QR
+                        </p>
+
+                    </div>
+
+                    <div class="form-group payment-reference">
+
+                        <label for="transaction-id">
+                            UPI Transaction Reference
+                        </label>
+
+                        <input
+                            type="text"
+                            id="transaction-id"
+                            placeholder="Enter UPI reference number"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- RIGHT SECTION -->
+
+        <div>
+
+            <!-- ORDER SUMMARY -->
+
+            <section class="checkout-box">
+
+                <h2>Your Order</h2>
+
+                <div id="order-items">
+
+                    <!-- Cart items will appear here -->
+
+                </div>
+
+                <div class="price-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+
+                <div class="price-row">
+                    <span>Delivery</span>
+                    <span id="delivery">₹0</span>
+                </div>
+
+                <div class="price-row total-row">
+                    <span>Total Amount</span>
+                    <span id="total">₹0</span>
+                </div>
+
+                <button
+                    type="submit"
+                    form="checkout-form"
+                    class="place-order-btn"
+                    id="place-order"
+                >
+                    PLACE ORDER
+                </button>
+
+                <div id="checkout-message" role="status" aria-live="polite"></div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="checkout-footer">
+
+        <h3>BR COLLECTION</h3>
+
+        <p>Fashion • Beauty • Elegance</p>
+
+        <p>© 2026 BR Collection. All Rights Reserved.</p>
+
+        <a href="index.html">← Continue Shopping</a>
+
+    </footer>
+
+
+    <!-- CHECKOUT JAVASCRIPT -->
+
+    <script>
+
+        // CART DATA
+
+        let cart = JSON.parse(
+            localStorage.getItem("brCart") || "[]"
+        );
+
+        let subtotal = 0;
+        const deliveryCharge = 0;
+
+        // PRICE FORMAT
+
+        function formatPrice(price) {
+            return "₹" + Number(price).toLocaleString("en-IN");
+        }
+
+
+        // DISPLAY CART ITEMS
+
+        function displayOrder() {
+
+            const container =
+                document.getElementById("order-items");
+
+            subtotal = 0;
+
+            if (!cart.length) {
+
+                container.innerHTML = `
+                    <div class="empty-cart">
+                        Your shopping cart is empty.
+                        <br>
+                        <a href="index.html">Start Shopping</a>
+                    </div>
+                `;
+
+                document.getElementById("place-order").disabled = true;
+
+                return;
+            }
+
+            document.getElementById("place-order").disabled = false;
+
+            container.innerHTML = cart.map(item => {
+
+                const itemTotal =
+                    Number(item.price) * Number(item.quantity);
+
+                subtotal += itemTotal;
+
+                return `
+
+                    <div class="order-item">
+
+                        <img
+                            src="${safeImage(item.image)}"
+                            alt="Product"
+                        >
+
+                        <div class="item-details">
+
+                            <h4>${escapeHTML(item.name)}</h4>
+
+                            <p>Quantity: ${Number(item.quantity)}</p>
+
+                        </div>
+
+                        <div class="item-price">
+                            ${formatPrice(itemTotal)}
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+
+            const total = subtotal + deliveryCharge;
+
+            document.getElementById("subtotal").textContent =
+                formatPrice(subtotal);
+
+            document.getElementById("delivery").textContent =
+                deliveryCharge === 0 ? "Free" : formatPrice(deliveryCharge);
+
+            document.getElementById("total").textContent =
+                formatPrice(total);
+
+        }
+
+
+        // SAFE HTML
+
+        function escapeHTML(value) {
+
+            return String(value).replace(/[&<>"']/g, char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]);
+
+        }
+
+
+        // SAFE IMAGE URL
+
+        function safeImage(value) {
+
+            try {
+
+                const url = new URL(value);
+
+                if (url.protocol === "https:" || url.protocol === "http:") {
+                    return escapeHTML(url.href);
+                }
+
+            } catch (error) {}
+
+            return "";
+
+        }
+
+
+        // SHOW ADMIN QR WHEN CONFIGURED
+
+        function loadPaymentQR() {
+
+            const qrURL = localStorage.getItem("brUpiQrUrl");
+
+            if (!qrURL) return;
+
+            const image = document.getElementById("upi-qr-image");
+            const placeholder = document.getElementById("qr-placeholder");
+
+            const safeURL = safeImage(qrURL);
+
+            if (!safeURL) return;
+
+            image.src = safeURL;
+            image.style.display = "block";
+
+            placeholder.style.display = "none";
+
+        }
+
+
+        // PLACE ORDER
+
+        document.getElementById("checkout-form")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const message =
+                    document.getElementById("checkout-message");
+
+                if (!cart.length) {
+                    message.textContent = "Your cart is empty.";
+                    return;
+                }
+
+                const qrURL = localStorage.getItem("brUpiQrUrl");
+
+                if (!qrURL) {
+                    message.textContent =
+                        "Payment QR is not configured yet.";
+                    return;
+                }
+
+                const transactionID =
+                    document.getElementById("transaction-id").value.trim();
+
+                if (!transactionID) {
+                    message.textContent =
+                        "Please enter your UPI transaction reference.";
+                    return;
+                }
+
+                message.textContent =
+                    "Checkout interface is ready. Firebase order submission and payment verification will be connected in the next steps.";
+
+            });
+
+
+        // INITIALIZE
+
+        displayOrder();
+
+        loadPaymentQR();
+
+    </script>
+
+</body>
+
+</html>

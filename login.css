@@ -1,0 +1,517 @@
+
+/* =====================================
+   BR COLLECTION - LOGIN PAGE CSS
+===================================== */
+
+
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fffaf2;
+    color: #573727;
+}
+
+
+/* HEADER */
+.main-header {
+    width: 100%;
+    min-height: 80px;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: #fffaf2;
+    border-bottom: 1px solid #eadbc5;
+}
+
+.logo a {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: #75472e;
+    text-decoration: none;
+}
+
+.navbar {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.navbar a,
+.header-icons a {
+    color: #573727;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navbar a:hover,
+.header-icons a:hover {
+    color: #bd9145;
+}
+
+
+/* LOGIN PAGE */
+.login-page {
+    min-height: 78vh;
+    padding: 55px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* MAIN LOGIN CONTAINER */
+.login-container {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 45px rgba(87, 55, 39, 0.12);
+    border: 1px solid #eadbc5;
+}
+
+
+/* BRAND SIDE */
+.login-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px;
+    text-align: center;
+    background:
+        linear-gradient(
+            rgba(75, 43, 29, 0.86),
+            rgba(75, 43, 29, 0.93)
+        ),
+        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=85");
+
+    background-size: cover;
+    background-position: center;
+    color: #fffaf2;
+}
+
+.brand-content {
+    max-width: 350px;
+}
+
+.brand-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 43px;
+    margin-bottom: 22px;
+    color: #f2d59a;
+}
+
+.gold-line {
+    width: 75px;
+    height: 3px;
+    margin: 0 auto 25px;
+    background: #d6ad61;
+}
+
+.brand-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.brand-content p {
+    font-size: 13px;
+    line-height: 2;
+    color: #f1e3d2;
+}
+
+
+/* LOGIN FORM SIDE */
+.login-form-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 35px;
+    background: #fffdf9;
+}
+
+.login-form-box {
+    width: 100%;
+    max-width: 400px;
+}
+
+
+/* LOGIN HEADING */
+.login-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.welcome-text {
+    color: #b28a45;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.login-heading h2 {
+    font-family: 'Playfair Display', serif;
+    color: #573727;
+    font-size: 31px;
+    margin-bottom: 10px;
+}
+
+.login-heading p:last-child {
+    color: #927d6c;
+    font-size: 12px;
+}
+
+
+/* FORM GROUP */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #573727;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    height: 49px;
+    padding: 0 14px;
+    background: #fffaf2;
+    border: 1px solid #e5d4bc;
+    border-radius: 5px;
+    outline: none;
+    color: #573727;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #b28a45;
+    box-shadow: 0 0 0 3px rgba(178, 138, 69, 0.10);
+}
+
+.form-group input::placeholder {
+    color: #b2a292;
+}
+
+
+/* PASSWORD BOX */
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #a17a3c;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* FORGOT PASSWORD */
+.forgot-password {
+    text-align: right;
+    margin-top: -8px;
+    margin-bottom: 22px;
+}
+
+.forgot-password a {
+    text-decoration: none;
+    font-size: 12px;
+    color: #a17a3c;
+    font-weight: 500;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+
+/* LOGIN BUTTON */
+.login-button {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 5px;
+    background: #75472e;
+    color: #fffaf2;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    background: #b28a45;
+}
+
+.login-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* MESSAGE */
+.login-message {
+    min-height: 20px;
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* DIVIDER */
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.login-divider span {
+    height: 1px;
+    flex: 1;
+    background: #eadbc5;
+}
+
+.login-divider p {
+    color: #a18c7a;
+    font-size: 11px;
+}
+
+
+/* GOOGLE BUTTON */
+.google-login-button {
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #e5d4bc;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #573727;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.google-login-button:hover {
+    background: #f7efe3;
+    border-color: #b28a45;
+}
+
+.google-login-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.google-icon {
+    font-size: 19px;
+    font-weight: 700;
+    color: #4285f4;
+}
+
+
+/* REGISTER SECTION */
+.register-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+.register-section p {
+    color: #927d6c;
+    font-size: 12px;
+}
+
+.register-section a {
+    color: #a17a3c;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.register-section a:hover {
+    text-decoration: underline;
+}
+
+
+/* REGISTER FORM */
+.hidden-form {
+    display: none !important;
+}
+
+#registerForm h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    color: #573727;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+
+/* FOOTER */
+.main-footer {
+    padding: 35px 20px;
+    text-align: center;
+    background: #573727;
+    color: #fffaf2;
+}
+
+.main-footer h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.main-footer p {
+    font-size: 12px;
+    color: #eadbc5;
+    margin: 7px 0;
+}
+
+
+/* TABLET */
+@media (max-width: 850px) {
+
+    .login-container {
+        grid-template-columns: 0.8fr 1.2fr;
+    }
+
+    .login-brand {
+        padding: 25px;
+    }
+
+    .brand-content h1 {
+        font-size: 33px;
+    }
+
+    .brand-content h2 {
+        font-size: 21px;
+    }
+
+    .login-form-section {
+        padding: 35px 25px;
+    }
+
+}
+
+
+/* MOBILE */
+@media (max-width: 650px) {
+
+    .main-header {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 15px 4%;
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
+    }
+
+    .navbar {
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .login-page {
+        padding: 30px 15px;
+    }
+
+    .login-container {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .login-brand {
+        min-height: 230px;
+        padding: 30px 20px;
+    }
+
+    .brand-content h1 {
+        font-size: 34px;
+    }
+
+    .brand-content h2 {
+        font-size: 21px;
+    }
+
+    .brand-content p {
+        font-size: 12px;
+    }
+
+    .login-form-section {
+        padding: 35px 22px;
+    }
+
+    .login-heading h2 {
+        font-size: 27px;
+    }
+
+}
+
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .login-form-section {
+        padding: 30px 15px;
+    }
+
+    .brand-content h1 {
+        font-size: 29px;
+    }
+
+    .navbar a,
+    .header-icons a {
+        font-size: 12px;
+    }
+
+}
+
+

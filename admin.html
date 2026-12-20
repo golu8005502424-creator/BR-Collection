@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BR Collection | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="admin-header">
+
+        <div class="logo">
+            BR <span>Collection</span>
+        </div>
+
+        <div class="admin-title">
+            Admin Dashboard
+        </div>
+
+        <a href="index.html" class="view-store">
+            View Store ↗
+        </a>
+
+    </header>
+
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <h3>ADMIN MENU</h3>
+
+            <a href="#dashboard">Dashboard</a>
+
+            <a href="#add-product">Add Product</a>
+
+            <a href="#products">All Products</a>
+
+            <a href="#orders">Customer Orders</a>
+
+            <a href="#payment">Payment Settings</a>
+
+            <button type="button" class="logout-btn" id="logoutBtn">
+                Logout
+            </button>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="admin-content">
+
+
+            <!-- DASHBOARD -->
+            <section id="dashboard">
+
+                <h1>Welcome to BR Collection</h1>
+
+                <p class="subtitle">
+                    Manage your online clothing and jewellery store.
+                </p>
+
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <h3>Total Products</h3>
+                        <p id="totalProducts">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Total Orders</h3>
+                        <p id="totalOrders">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Pending Orders</h3>
+                        <p id="pendingOrders">0</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ADD PRODUCT -->
+            <section id="add-product" class="admin-section">
+
+                <h2>Add New Product</h2>
+
+                <p class="subtitle">
+                    Add complete product information for your customers.
+                </p>
+
+                <form id="productForm">
+
+
+                    <!-- BASIC DETAILS -->
+                    <h3>Basic Product Details</h3>
+
+                    <label for="productName">
+                        Product Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="productName"
+                        placeholder="Example: Premium Cotton Kurti"
+                        required
+                    >
+
+
+                    <label for="productPrice">
+                        Product Price (₹) *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="productPrice"
+                        placeholder="Enter product price"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+
+                    <label for="productCategory">
+                        Product Category *
+                    </label>
+
+                    <select id="productCategory" required>
+
+                        <option value="">Select Category</option>
+
+                        <option value="Clothes">
+                            Clothes
+                        </option>
+
+                        <option value="Jewellery">
+                            Jewellery
+                        </option>
+
+                    </select>
+
+
+                    <label for="productStock">
+                        Stock Quantity *
+                    </label>
+
+                    <input
+                        type="number"
+                        id="productStock"
+                        placeholder="Enter available quantity"
+                        min="0"
+                        step="1"
+                        required
+                    >
+
+
+
+                    <!-- PRODUCT IMAGE -->
+                    <h3 class="form-heading">
+                        Product Image
+                    </h3>
+
+                    <label for="productImage">
+                        Product Image URL *
+                    </label>
+
+                    <input
+                        type="url"
+                        id="productImage"
+                        placeholder="Paste image URL (https://...)"
+                        required
+                    >
+
+                    <div class="image-preview">
+
+                        <p>Product Image Preview</p>
+
+                        <img
+                            id="imagePreview"
+                            src=""
+                            alt="Product preview"
+                            hidden
+                        >
+
+                    </div>
+
+
+
+                    <!-- SIZE DETAILS -->
+                    <h3 class="form-heading">
+                        Size Details
+                    </h3>
+
+                    <label for="productSizes">
+                        Available Sizes
+                    </label>
+
+                    <input
+                        type="text"
+                        id="productSizes"
+                        placeholder="Example: XS, S, M, L, XL, XXL"
+                    >
+
+                    <p class="field-note">
+                        Enter sizes separated by commas.
+                    </p>
+
+
+
+                    <!-- COLOUR DETAILS -->
+                    <h3 class="form-heading">
+                        Colour Details
+                    </h3>
+
+                    <label for="productColors">
+                        Available Colours
+                    </label>
+
+                    <input
+                        type="text"
+                        id="productColors"
+                        placeholder="Example: Black, White, Pink, Cream"
+                    >
+
+                    <p class="field-note">
+                        Enter colours separated by commas.
+                    </p>
+
+
+
+                    <!-- OTHER DETAILS -->
+                    <h3 class="form-heading">
+                        Additional Product Information
+                    </h3>
+
+                    <label for="productMaterial">
+                        Material / Fabric
+                    </label>
+
+                    <input
+                        type="text"
+                        id="productMaterial"
+                        placeholder="Example: Cotton, Silk, Rayon"
+                    >
+
+
+                    <label for="productFit">
+                        Fit / Style
+                    </label>
+
+                    <input
+                        type="text"
+                        id="productFit"
+                        placeholder="Example: Regular Fit, A-line"
+                    >
+
+
+                    <label for="productCare">
+                        Care Instructions
+                    </label>
+
+                    <input
+                        type="text"
+                        id="productCare"
+                        placeholder="Example: Hand wash only"
+                    >
+
+
+                    <label for="productDescription">
+                        Product Description *
+                    </label>
+
+                    <textarea
+                        id="productDescription"
+                        rows="5"
+                        placeholder="Write complete product description..."
+                        required
+                    ></textarea>
+
+
+                    <!-- SUBMIT -->
+                    <button type="submit" class="primary-btn">
+                        Add Product
+                    </button>
+
+                    <p id="productMessage" aria-live="polite"></p>
+
+                </form>
+
+            </section>
+
+
+
+            <!-- ALL PRODUCTS -->
+            <section id="products" class="admin-section">
+
+                <h2>All Products</h2>
+
+                <p class="subtitle">
+                    View and manage your store products.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Price</th>
+                                <th>Category</th>
+                                <th>Stock</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="adminProductList">
+
+                            <tr>
+                                <td colspan="6">
+                                    Products will appear here.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- CUSTOMER ORDERS -->
+            <section id="orders" class="admin-section">
+
+                <h2>Customer Orders</h2>
+
+                <p class="subtitle">
+                    Check customer orders and payment verification status.
+                </p>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Payment Reference</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="adminOrderList">
+
+                            <tr>
+                                <td colspan="6">
+                                    Orders will appear here.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- PAYMENT SETTINGS -->
+            <section id="payment" class="admin-section">
+
+                <h2>UPI Payment Settings</h2>
+
+                <p class="subtitle">
+                    Manage the payment information shown to customers.
+                </p>
+
+                <form id="paymentForm">
+
+
+                    <label for="upiId">
+                        UPI ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="upiId"
+                        placeholder="Example: yourname@upi"
+                    >
+
+
+                    <label for="qrImageUrl">
+                        UPI QR Code Image URL
+                    </label>
+
+                    <input
+                        type="url"
+                        id="qrImageUrl"
+                        placeholder="Paste your QR image URL"
+                    >
+
+
+                    <div class="image-preview">
+
+                        <p>QR Code Preview</p>
+
+                        <img
+                            id="qrPreview"
+                            src=""
+                            alt="UPI QR code preview"
+                            hidden
+                        >
+
+                    </div>
+
+
+                    <button type="submit" class="primary-btn">
+                        Save Payment Settings
+                    </button>
+
+                    <p id="paymentMessage" aria-live="polite"></p>
+
+                </form>
+
+
+                <div class="note">
+
+                    <strong>Payment Verification:</strong>
+
+                    <p>
+                        Customer payments must be checked by the admin.
+                        An order should only be marked paid after the
+                        payment has been verified.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- ADMIN JAVASCRIPT -->
+    <script src="admin.js"></script>
+
+</body>
+
+</html>

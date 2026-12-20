@@ -1,0 +1,414 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | BR Collection</title>
+
+    <!-- CSS FILES -->
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="login.css">
+
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+    <!-- HEADER -->
+    <header class="main-header">
+
+        <div class="logo">
+
+            <a href="index.html">
+                BR Collection
+            </a>
+
+        </div>
+
+
+        <nav class="navbar">
+
+            <a href="index.html">Home</a>
+
+            <a href="index.html#clothes">Clothing</a>
+
+            <a href="index.html#jewellery">Jewellery</a>
+
+        </nav>
+
+
+        <div class="header-icons">
+
+            <a href="checkout.html">
+                My Cart
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- LOGIN SECTION -->
+    <main class="login-page">
+
+
+        <div class="login-container">
+
+
+            <!-- BRAND SIDE -->
+            <div class="login-brand">
+
+                <div class="brand-content">
+
+                    <h1>
+                        BR Collection
+                    </h1>
+
+                    <div class="gold-line"></div>
+
+                    <h2>
+                        Elegance in Every Detail
+                    </h2>
+
+                    <p>
+                        Discover fashion, beauty and elegance
+                        with our exclusive collection of clothing
+                        and jewellery.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- LOGIN FORM SIDE -->
+            <div class="login-form-section">
+
+
+                <div class="login-form-box">
+
+
+                    <div class="login-heading">
+
+                        <p class="welcome-text">
+                            WELCOME BACK
+                        </p>
+
+                        <h2>
+                            Customer Login
+                        </h2>
+
+                        <p>
+                            Login to continue shopping with us.
+                        </p>
+
+                    </div>
+
+
+
+                    <!-- LOGIN FORM -->
+                    <form id="loginForm">
+
+
+                        <!-- EMAIL -->
+                        <div class="form-group">
+
+                            <label for="loginEmail">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                placeholder="Enter your email address"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- PASSWORD -->
+                        <div class="form-group">
+
+                            <label for="loginPassword">
+                                Password
+                            </label>
+
+
+                            <div class="password-box">
+
+                                <input
+                                    type="password"
+                                    id="loginPassword"
+                                    placeholder="Enter your password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+
+                                <button
+                                    type="button"
+                                    id="togglePassword"
+                                    class="toggle-password"
+                                    aria-label="Show password"
+                                >
+                                    SHOW
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- FORGOT PASSWORD -->
+                        <div class="forgot-password">
+
+                            <a href="#" id="forgotPassword">
+                                Forgot Password?
+                            </a>
+
+                        </div>
+
+
+
+                        <!-- LOGIN BUTTON -->
+                        <button
+                            type="submit"
+                            class="login-button"
+                            id="loginButton"
+                        >
+
+                            LOGIN
+
+                        </button>
+
+
+                        <!-- LOGIN MESSAGE -->
+                        <p
+                            id="loginMessage"
+                            class="login-message"
+                            aria-live="polite"
+                        ></p>
+
+
+                    </form>
+
+
+
+                    <!-- DIVIDER -->
+                    <div class="login-divider">
+
+                        <span></span>
+
+                        <p>OR</p>
+
+                        <span></span>
+
+                    </div>
+
+
+
+                    <!-- GOOGLE LOGIN -->
+                    <button
+                        type="button"
+                        id="googleLogin"
+                        class="google-login-button"
+                    >
+
+                        <span class="google-icon">G</span>
+
+                        Continue with Google
+
+                    </button>
+
+
+
+                    <!-- REGISTER LINK -->
+                    <div class="register-section">
+
+                        <p>
+                            Don't have an account?
+                        </p>
+
+                        <a href="#" id="showRegister">
+                            Create New Account
+                        </a>
+
+                    </div>
+
+
+
+                    <!-- REGISTER FORM -->
+                    <form id="registerForm" class="hidden-form">
+
+
+                        <h2>Create Account</h2>
+
+
+                        <!-- NAME -->
+                        <div class="form-group">
+
+                            <label for="registerName">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="registerName"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- EMAIL -->
+                        <div class="form-group">
+
+                            <label for="registerEmail">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="registerEmail"
+                                placeholder="Enter your email address"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- PASSWORD -->
+                        <div class="form-group">
+
+                            <label for="registerPassword">
+                                Create Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                minlength="6"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- CONFIRM PASSWORD -->
+                        <div class="form-group">
+
+                            <label for="confirmPassword">
+                                Confirm Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Enter password again"
+                                autocomplete="new-password"
+                                minlength="6"
+                                required
+                            >
+
+                        </div>
+
+
+
+                        <!-- REGISTER BUTTON -->
+                        <button
+                            type="submit"
+                            class="login-button"
+                            id="registerButton"
+                        >
+
+                            CREATE ACCOUNT
+
+                        </button>
+
+
+                        <!-- REGISTER MESSAGE -->
+                        <p
+                            id="registerMessage"
+                            class="login-message"
+                            aria-live="polite"
+                        ></p>
+
+
+                        <div class="register-section">
+
+                            <p>Already have an account?</p>
+
+                            <a href="#" id="showLogin">
+                                Login Here
+                            </a>
+
+                        </div>
+
+
+                    </form>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <h2>BR Collection</h2>
+
+        <p>
+            Elegance in Every Detail.
+        </p>
+
+        <p>
+            © 2026 BR Collection. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="login.js"></script>
+
+
+</body>
+
+</html>
